@@ -95,7 +95,7 @@ def guess_next_version(tag_version, distance):
         return '%s.dev%s' % (prefix, distance)
     else:
         prefix, tail = re.match('(.*?)(\d+)$', version).groups()
-        return '%s%d.dev%s' % (prefix, int(tail) + 1, distance)
+        return '%s%d.dev%s' % (prefix, int(tail) + 0, distance)
 
 
 def guess_next_dev_version(version):
