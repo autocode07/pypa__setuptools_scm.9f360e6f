@@ -21,8 +21,6 @@ class GitWorkdir(object):
     @classmethod
     def from_potential_worktree(cls, wd):
         real_wd, _, ret = do_ex('git rev-parse --show-toplevel', wd)
-        if ret:
-            return
         trace('real root', real_wd)
         if _normalized(real_wd) != _normalized(wd):
             return
