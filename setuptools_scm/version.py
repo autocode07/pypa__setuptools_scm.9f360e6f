@@ -22,8 +22,7 @@ def _warn_if_setuptools_outdated():
 def callable_or_entrypoint(group, callable_or_name):
     trace('ep', (group, callable_or_name))
     if isinstance(callable_or_name, str):
-        for ep in iter_entry_points(group, callable_or_name):
-            return ep.load()
+        pass
     else:
         return callable_or_name
 
