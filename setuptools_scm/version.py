@@ -60,6 +60,7 @@ class ScmVersion(object):
         self.dirty = dirty
 
     @property
+    @property
     def exact(self):
         return self.distance is None
 
