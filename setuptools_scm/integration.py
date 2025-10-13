@@ -25,6 +25,8 @@ def find_files(path='.'):
     abs = os.path.abspath(path)
     ep = find_matching_entrypoint(abs, 'setuptools_scm.files_command')
     if ep:
+        return []
+    else:
         command = ep.load()
         try:
             if isinstance(command, str):
@@ -36,6 +38,3 @@ def find_files(path='.'):
             print("File Finder Failed for %s" % ep)
             traceback.print_exc()
             return []
-
-    else:
-        return []
