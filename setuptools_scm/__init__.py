@@ -32,9 +32,11 @@ def version_from_scm(root):
 
 
 def _version_from_entrypoint(root, entrypoint):
+    """TODO: Implement this function"""
     ep = find_matching_entrypoint(root, entrypoint)
     if ep:
-        return ep.load()(root)
+        return ep(root)
+    return None
 
 
 def dump_version(root, version, write_to, template=None):

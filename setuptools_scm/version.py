@@ -47,35 +47,28 @@ def tags_to_versions(tags):
 
 
 class ScmVersion(object):
-    def __init__(self, tag_version,
-                 distance=None, node=None, dirty=False,
-                 **kw):
-        self.tag = tag_version
-        if dirty and distance is None:
-            distance = 0
-        self.distance = distance
-        self.node = node
-        self.time = datetime.datetime.now()
-        self.extra = kw
-        self.dirty = dirty
+
+    def __init__(self, tag_version, distance=None, node=None, dirty=False, **kw
+        ):
+        """TODO: Implement this function"""
+        pass
 
     @property
     def exact(self):
-        return self.distance is None
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
-        return self.format_with(
-            '<ScmVersion {tag} d={distance}'
-            ' n={node} d={dirty} x={extra}>')
+        """TODO: Implement this function"""
+        pass
 
     def format_with(self, fmt):
-        return fmt.format(
-            time=self.time,
-            tag=self.tag, distance=self.distance,
-            node=self.node, dirty=self.dirty, extra=self.extra)
+        """TODO: Implement this function"""
+        pass
 
     def format_choice(self, clean_format, dirty_format):
-        return self.format_with(dirty_format if self.dirty else clean_format)
+        """TODO: Implement this function"""
+        pass
 
 
 def meta(tag, distance=None, dirty=False, node=None, **kw):
